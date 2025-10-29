@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: perpustakaan-laravel
+    runtime: php
+    buildCommand: "composer install --no-dev --optimize-autoloader && npm install && npm run build"
+    startCommand: "php artisan serve --host=0.0.0.0 --port=$PORT"
+    envVars:
+      - key: APP_NAME
+        value: Perpustakaan Digital
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        value: base64:cNlkEbhLrzfV3eNWu83dIgOld3zgdn44EpbUbi1Ch3s=
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: perpustakaan-db
+          property: connectionString
+
+  - type: pgsql
+    name: perpustakaan-db
+    ipAllowList: [] # only accessible from other services
